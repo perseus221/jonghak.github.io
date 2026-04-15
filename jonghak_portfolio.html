@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JONGHAK — PRODUCT DESIGNER</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#ffffff;--ink:#1a1c24;--muted:#aaa;--thin:200;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Montserrat',sans-serif;
+  font-weight:var(--thin);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* 왼쪽 세로 텍스트 고정 */
+.side-label{
+  position:fixed;
+  left:18px;bottom:40px;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  transform:rotate(180deg);
+  font-size:9px;
+  letter-spacing:0.22em;
+  color:var(--ink);
+  z-index:200;
+}
+
+/* 상단 바 심볼 */
+.top-bar{
+  position:fixed;top:28px;left:28px;
+  font-size:28px;font-weight:100;color:var(--ink);
+  line-height:1;z-index:200;
+  letter-spacing:-2px;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;right:0;left:0;
+  display:flex;justify-content:flex-end;align-items:center;
+  padding:28px 48px;
+  z-index:100;
+  background:rgba(255,255,255,0.94);
+}
+.nav-links{display:flex;gap:3rem;list-style:none;}
+.nav-links a{
+  font-size:10px;letter-spacing:0.2em;color:var(--ink);
+  text-decoration:none;transition:opacity 0.2s;cursor:pointer;
+}
+.nav-links a:hover{opacity:0.4;}
+
+/* ── SECTIONS ── */
+section{min-height:100vh;padding:0 80px 0 80px;position:relative;}
+
+/* HERO */
+#hero{
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding-top:120px;padding-bottom:80px;
+}
+.hero-year{
+  font-size:10px;letter-spacing:0.25em;color:var(--muted);
+  margin-bottom:6rem;
+}
+.hero-row{
+  display:flex;align-items:baseline;
+  justify-content:space-between;
+}
+.hero-title{
+  font-size:clamp(48px,7vw,96px);
+  font-weight:200;
+  letter-spacing:0.18em;
+  line-height:1;
+}
+.hero-for{
+  font-size:clamp(36px,5vw,72px);
+  font-weight:200;
+  letter-spacing:0.22em;
+  color:var(--ink);
+}
+.hero-divider{
+  flex:1;height:1px;background:var(--ink);
+  margin:0 3rem;opacity:0.25;
+  position:relative;top:-0.3em;
+}
+.hero-role{
+  font-size:10px;letter-spacing:0.28em;
+  color:var(--muted);margin-top:3rem;
+}
+
+/* ABOUT */
+#about{
+  display:grid;
+  grid-template-columns:1fr 1.8fr;
+  gap:0;
+  align-items:center;
+  padding-top:120px;padding-bottom:120px;
+}
+.about-label{
+  font-size:11px;letter-spacing:0.28em;color:var(--ink);
+  align-self:flex-start;padding-top:4px;
+}
+.about-content{}
+.about-text{
+  font-size:13px;letter-spacing:0.06em;line-height:2.2;
+  color:#555;max-width:520px;
+}
+.about-text strong{color:var(--ink);font-weight:300;}
+
+/* WORKS */
+#works{
+  padding-top:80px;padding-bottom:120px;
+}
+.works-label{
+  font-size:11px;letter-spacing:0.28em;
+  margin-bottom:6rem;
+  color:var(--ink);
+}
+.works-row{
+  display:flex;gap:48px;
+  justify-content:center;
+  align-items:flex-start;
+}
+.work-item{
+  flex:1;max-width:360px;cursor:pointer;
+}
+.work-thumb{
+  width:100%;aspect-ratio:3/4;
+  overflow:hidden;
+  margin-bottom:1.6rem;
+  position:relative;
+}
+.work-thumb-img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;letter-spacing:0.12em;color:var(--muted);
+  transition:transform 0.6s ease;
+}
+.work-item:hover .work-thumb-img{transform:scale(1.03);}
+.work-name{
+  font-size:10px;letter-spacing:0.22em;
+  text-align:center;color:var(--ink);
+  margin-bottom:0.4rem;
+}
+.work-sub{
+  font-size:9px;letter-spacing:0.16em;color:var(--muted);
+  text-align:center;
+}
+
+/* HOBBY (이미지 참고 섹션) */
+#hobby{
+  padding-top:80px;padding-bottom:120px;
+}
+.hobby-label{
+  font-size:11px;letter-spacing:0.28em;
+  margin-bottom:6rem;color:var(--ink);
+}
+.hobby-row{
+  display:flex;gap:48px;
+  justify-content:flex-end;
+  align-items:flex-start;
+  padding-left:18%;
+}
+.hobby-item{flex:1;max-width:340px;}
+.hobby-thumb{
+  width:100%;aspect-ratio:1;
+  overflow:hidden;
+  margin-bottom:1.4rem;
+}
+.hobby-thumb-inner{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;letter-spacing:0.1em;color:var(--muted);
+  transition:transform 0.5s ease;
+}
+.hobby-item:hover .hobby-thumb-inner{transform:scale(1.03);}
+.hobby-name{
+  font-size:10px;letter-spacing:0.22em;
+  text-align:center;color:var(--ink);
+}
+
+/* SKILLS */
+#skills{
+  padding-top:80px;padding-bottom:120px;
+  display:grid;grid-template-columns:1fr 2fr;gap:0;align-items:start;
+}
+.skills-label{
+  font-size:11px;letter-spacing:0.28em;color:var(--ink);
+  padding-top:4px;
+}
+.skills-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+.skill-group-title{
+  font-size:9px;letter-spacing:0.22em;color:var(--muted);
+  margin-bottom:1.5rem;border-bottom:1px solid #eee;padding-bottom:0.8rem;
+}
+.skill-row{
+  font-size:11px;letter-spacing:0.12em;
+  color:var(--ink);padding:0.5rem 0;
+  border-bottom:1px solid #f2f2f2;
+}
+
+/* CONTACT */
+#contact{
+  padding-top:80px;padding-bottom:120px;
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:60vh;
+}
+.contact-big{
+  font-size:clamp(36px,6vw,80px);
+  font-weight:200;letter-spacing:0.18em;
+  line-height:1.3;margin-bottom:4rem;
+}
+.contact-links{
+  display:flex;gap:4rem;
+  border-top:1px solid #eee;padding-top:2rem;
+}
+.contact-link{
+  font-size:10px;letter-spacing:0.2em;
+  color:var(--ink);text-decoration:none;
+  transition:opacity 0.2s;
+}
+.contact-link:hover{opacity:0.4;}
+
+/* FOOTER */
+footer{
+  border-top:1px solid #eee;
+  padding:1.5rem 80px;
+  display:flex;justify-content:space-between;
+  font-size:9px;letter-spacing:0.18em;color:var(--muted);
+}
+
+/* FADE */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.on{opacity:1;transform:none;}
+
+@media(max-width:768px){
+  section{padding:0 24px;}
+  nav{padding:20px 24px;}
+  .works-row,.hobby-row{flex-direction:column;gap:40px;}
+  #about,#skills{grid-template-columns:1fr;gap:2rem;}
+  .skills-content{grid-template-columns:1fr;}
+  footer{padding:1.5rem 24px;flex-direction:column;gap:0.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">|</div>
+<div class="side-label">JONGHAK &gt; INT</div>
+
+<nav>
+  <ul class="nav-links">
+    <li><a onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">ABOUT</a></li>
+    <li><a onclick="document.getElementById('works').scrollIntoView({behavior:'smooth'})">WORKS</a></li>
+    <li><a onclick="document.getElementById('hobby').scrollIntoView({behavior:'smooth'})">HOBBY</a></li>
+    <li><a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-year reveal">2026</div>
+  <div class="hero-row reveal">
+    <div class="hero-title">PORTFOLIO</div>
+    <div class="hero-divider"></div>
+    <div class="hero-for">FOR</div>
+  </div>
+  <div class="hero-role reveal" style="margin-top:5rem;font-size:clamp(24px,4vw,56px);letter-spacing:0.22em;font-weight:200;color:var(--ink);">JONGHAK</div>
+  <div class="hero-role reveal">PRODUCT DESIGNER</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-label reveal">A B O U T</div>
+  <div class="about-content reveal">
+    <div class="about-text">
+      저는 <strong>JONGHAK</strong>입니다.<br><br>
+      사용자의 경험을 중심에 두고, 불필요한 것을 덜어내는 방식으로 디자인합니다. 제품이 사람과 만나는 모든 접점에서 <strong>명확하고 직관적인 경험</strong>을 만드는 것을 목표로 합니다.<br><br>
+      현재 Product Designer로 활동 중이며, 브랜드 아이덴티티부터 디지털 프로덕트까지 폭넓게 작업합니다.
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="works-label reveal">W O R K S</div>
+  <div class="works-row reveal">
+    <div class="work-item">
+      <div class="work-thumb">
+        <div class="work-thumb-img" style="background:#f0ede8;">PROJECT 01</div>
+      </div>
+      <div class="work-name">PROJECT NAME</div>
+      <div class="work-sub">BRAND IDENTITY · 2025</div>
+    </div>
+    <div class="work-item">
+      <div class="work-thumb">
+        <div class="work-thumb-img" style="background:#e8ecf0;">PROJECT 02</div>
+      </div>
+      <div class="work-name">PROJECT NAME</div>
+      <div class="work-sub">UX DESIGN · 2025</div>
+    </div>
+    <div class="work-item">
+      <div class="work-thumb">
+        <div class="work-thumb-img" style="background:#eceae8;">PROJECT 03</div>
+      </div>
+      <div class="work-name">PROJECT NAME</div>
+      <div class="work-sub">WEB DESIGN · 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOBBY (레퍼런스 이미지 스타일 그대로) -->
+<section id="hobby">
+  <div class="hobby-label reveal">H O B B Y</div>
+  <div class="hobby-row reveal">
+    <div class="hobby-item">
+      <div class="hobby-thumb">
+        <div class="hobby-thumb-inner" style="background:#efefef;">ROADBIKE</div>
+      </div>
+      <div class="hobby-name">R O A D B I K E</div>
+    </div>
+    <div class="hobby-item">
+      <div class="hobby-thumb">
+        <div class="hobby-thumb-inner" style="background:#e8e8e8;">MOTORCYCLE</div>
+      </div>
+      <div class="hobby-name">M O T O R C Y C L E</div>
+    </div>
+    <div class="hobby-item">
+      <div class="hobby-thumb">
+        <div class="hobby-thumb-inner" style="background:#f2f0ed;">PHOTOGRAPH</div>
+      </div>
+      <div class="hobby-name">P H O T O G R A P H</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-label reveal">S K I L L S</div>
+  <div class="skills-content reveal">
+    <div>
+      <div class="skill-group-title">DESIGN</div>
+      <div class="skill-row">Figma</div>
+      <div class="skill-row">Adobe Illustrator</div>
+      <div class="skill-row">Adobe Photoshop</div>
+      <div class="skill-row">After Effects</div>
+      <div class="skill-row">Framer</div>
+    </div>
+    <div>
+      <div class="skill-group-title">EXPERIENCE</div>
+      <div class="skill-row">UX Research</div>
+      <div class="skill-row">Design System</div>
+      <div class="skill-row">Prototyping</div>
+      <div class="skill-row">Brand Identity</div>
+      <div class="skill-row">Art Direction</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-big reveal">
+    LET'S WORK<br>TOGETHER.
+  </div>
+  <div class="contact-links reveal">
+    <a href="mailto:jonghak@email.com" class="contact-link">EMAIL</a>
+    <a href="#" class="contact-link">INSTAGRAM</a>
+    <a href="#" class="contact-link">BEHANCE</a>
+    <a href="#" class="contact-link">LINKEDIN</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 JONGHAK</span>
+  <span>PRODUCT DESIGNER</span>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('on'), i*80);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
